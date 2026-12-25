@@ -1,0 +1,553 @@
+<?xml version='1.0' encoding='utf-8'?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/Машинное обучение</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>01. Выбор целевой переменной для прогноза времени доставки</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>Служба доставки хочет прогнозировать продолжительность поездки курьера. Для каждой завершённой поездки известны расстояние до клиента, температура воздуха при выезде, масса заказа и фактическое время в пути. Какую величину следует выбрать целевой переменной?</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>Целевая переменная — величина, которую требуется предсказать. В этой задаче модель должна прогнозировать время в пути.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>Массу заказа</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Расстояние до клиента</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Температуру воздуха при выезде</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>Фактическое время в пути</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>02. Тип задачи при кодировании исходов кредита числами</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>Банк обучает модель определять, будет ли кредит погашен вовремя. Своевременному погашению присвоен код 1, просрочке — код 0. Модель должна выбрать одну из этих двух категорий. Какую задачу она решает?</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>Коды 0 и 1 обозначают две заранее заданные категории. Выбор одной из двух категорий представляет собой бинарную классификацию.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>Классификацию с более чем двумя классами</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Кластеризацию с выделением двух групп</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>Бинарную классификацию</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Регрессию с непрерывной целевой переменной</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>03. Распознавание задач регрессии в транспортной компании</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>Транспортная компания планирует внедрить несколько моделей машинного обучения. Выберите две задачи, которые относятся к регрессии.</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>Расход топлива и продолжительность задержки измеряются на непрерывной числовой шкале. Выбор уровня загрузки относится к классификации, а поиск групп похожих водителей — к кластеризации.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>false</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="50" format="plain_text">
+      <text>Оценить продолжительность задержки рейса в часах с точностью до сотых</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="-50" format="plain_text">
+      <text>Разделить водителей на группы по сходству стиля вождения без заранее заданных меток</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="-50" format="plain_text">
+      <text>Определить категорию загрузки автомобиля из трёх заранее заданных уровней</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="50" format="plain_text">
+      <text>Предсказать расход топлива за рейс в литрах с точностью до десятых</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="shortanswer">
+    <name>
+      <text>04. Группировка покупателей без заданных меток</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>Интернет-магазин хочет объединить покупателей в группы по сходству их покупок. Заранее заданных меток групп нет. Как называется такая задача машинного обучения? Введите один термин на русском языке в именительном падеже.</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>Кластеризация позволяет объединять похожие объекты в группы без заранее заданных меток классов.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <usecase>0</usecase>
+    <answer fraction="100" format="plain_text">
+      <text>кластеризация</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="truefalse">
+    <name>
+      <text>05. Наличие правильных ответов при обучении с учителем</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>Для обучения с учителем модели, прогнозирующей результат экзамена, достаточно сведений о подготовке студентов, даже если фактические результаты экзамена неизвестны для всех обучающих примеров.</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>При обучении с учителем для каждого обучающего примера нужен правильный ответ. В этой задаче таким ответом служит фактический результат экзамена.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>1</penalty>
+    <hidden>0</hidden>
+    <answer fraction="0" format="plain_text">
+      <text>true</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>false</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>06. Разделение повторных наблюдений по автомобилям</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>В архиве есть по 12 ежемесячных записей о каждом из 200 автомобилей. Требуется проверить качество прогноза на автомобилях, сведения о которых модель не получала при обучении. Как следует разделить данные на обучающую и тестовую выборки?</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>Все записи одного автомобиля должны оставаться в одной выборке. Тогда тестовая выборка будет содержать только автомобили, отсутствовавшие в обучающей выборке.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>Перемешать все записи и случайно распределить их между выборками без учёта принадлежности автомобилям</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Для каждого автомобиля оставить последние два месяца для тестирования, а остальные использовать для обучения</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>Распределить автомобили между выборками так, чтобы все записи каждого автомобиля попали в одну выборку</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Для каждого автомобиля случайно выбрать половину записей для обучения, а остальные использовать для тестирования</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>07. Выбор выборки для настройки глубины дерева решений</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>Данные разделены на обучающую, валидационную и тестовую выборки. Аналитик обучил несколько деревьев решений разной глубины. На какой выборке следует сравнить их качество, чтобы выбрать глубину дерева и сохранить независимость итоговой оценки?</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>Глубина дерева является гиперпараметром. Для сравнения вариантов модели и выбора гиперпараметров используют валидационную выборку. Тестовую выборку сохраняют для итоговой оценки.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>На обучающей выборке</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>На тестовой выборке</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>На объединённой обучающей и тестовой выборке</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>На валидационной выборке</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>08. Выявление утечки данных при прогнозировании опозданий</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>В момент оформления заказа модель должна предсказать, опоздает ли доставка. Выберите два признака, использование которых при обучении приведёт к утечке данных.</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>Фактическое время вручения и причина задержки становятся известны после момента прогноза. Использование этих сведений в качестве признаков при обучении создаёт утечку данных.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>false</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="50" format="plain_text">
+      <text>Причина задержки, которую курьер указывает после завершения доставки</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="-50" format="plain_text">
+      <text>Количество заказов в очереди на момент оформления заказа</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="-50" format="plain_text">
+      <text>Расстояние до клиента, рассчитанное при оформлении заказа</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="50" format="plain_text">
+      <text>Фактическое время вручения заказа клиенту</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>09. Диагностика переобучения по динамике ошибок</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>После увеличения глубины дерева решений ошибка на обучающей выборке снизилась с 12 % до 3 %, а на валидационной выросла с 15 % до 24 %. Состав выборок и способ расчёта ошибки остались прежними. Какое явление наиболее вероятно объясняет такую динамику?</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>Снижение ошибки на обучающей выборке при росте ошибки на валидационной характерно для переобучения. Более глубокое дерево могло усвоить случайные особенности обучающих примеров.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>Недостаточная сложность более глубокого дерева</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Улучшение способности модели работать на новых объектах</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>Переобучение модели</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Утечка данных из-за использования признаков, недоступных в момент прогноза</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="truefalse">
+    <name>
+      <text>10. Независимость оценки после многократного использования теста</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>Если исследователь многократно сравнивал модели по результатам на одной и той же тестовой выборке и выбрал по ним лучшую модель, для независимой итоговой оценки ему потребуется новая выборка.</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>При многократном выборе модели по результатам тестирования решение исследователя начинает зависеть от особенностей тестовых данных. Новая выборка позволяет провести независимую оценку.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>1</penalty>
+    <hidden>0</hidden>
+    <answer fraction="100" format="plain_text">
+      <text>true</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>false</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>11. Расчёт precision по числу верных тревог</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>Система мониторинга подала 30 тревог. В 18 случаях оборудование действительно вышло из строя. Ещё 6 поломок произошли без предупреждения. Чему равна точность положительных прогнозов (precision)?</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>Из 30 тревог верными оказались 18. Precision = 18 / 30 × 100 % = 60 %. Пропущенные поломки в знаменатель этой метрики не входят.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>75 %</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>80 %</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>60 %</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>40 %</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="shortanswer">
+    <name>
+      <text>12. Расчёт recall по числу пропущенных поломок насосов</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>За месяц произошло 40 поломок насосов. Модель пропустила 6 поломок и подала 16 ложных тревог. Чему равна полнота (recall) обнаружения поломок? Введите целое число в процентах без знака процента.</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>Модель обнаружила 40 − 6 = 34 поломки. Полнота = 34 / 40 × 100 % = 85 %. Ложные тревоги в расчёт полноты не входят.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <usecase>0</usecase>
+    <answer fraction="100" format="plain_text">
+      <text>85</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>13. Расчёт accuracy для прогноза отказов устройств</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>Модель дала по одному прогнозу для каждого из 200 устройств на следующие сутки. За эти сутки вышли из строя 30 устройств. Модель верно предсказала отказ 24 из них и ошибочно предсказала отказ ещё 20 исправных устройств. Какова общая доля верных прогнозов (accuracy)?</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>Исправными остались 200 − 30 = 170 устройств. Для 170 − 20 = 150 из них модель верно предсказала исправную работу. Accuracy = (24 + 150) / 200 × 100 % = 87 %.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="plain_text">
+      <text>87 %</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>90 %</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>80 %</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>75 %</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>14. Определение ложноотрицательного прогноза отказа двигателя</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>Система прогнозирует отказ двигателя в течение ближайших 24 часов. Тревога означает прогноз отказа. Какой случай следует зарегистрировать как ложноотрицательный результат?</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>Ложноотрицательный результат возникает, когда система пропускает реальную поломку. Отказ через 8 часов входит в заданный период прогноза.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>Система подала тревогу, и двигатель отказал через 8 часов</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Система не подала тревогу, и двигатель исправно работал следующие 24 часа</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>Система не подала тревогу, и двигатель отказал через 8 часов</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Система подала тревогу, и двигатель исправно работал следующие 24 часа</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>15. Высокая accuracy при пропуске всех поломок</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>На предприятии за сутки сломались 5 из 500 приборов. Модель для каждого прибора предсказала исправную работу и достигла общей доли верных прогнозов (accuracy) 99 %. Какой вывод о способности модели обнаруживать поломки обоснован этими результатами?</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>Модель верно предсказала исправную работу 495 приборов. Accuracy = 495 / 500 × 100 % = 99 %. При этом она обнаружила 0 из 5 поломок. Полнота = 0 / 5 × 100 % = 0 %. Высокая общая доля верных прогнозов в этом случае объясняется преобладанием исправных приборов.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>Модель обнаружила 1 % поломок, поскольку доля неисправных приборов равна 1 %</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Модель обнаружила 99 % поломок, поскольку её accuracy равна 99 %</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Модель достигла полноты 100 %, поскольку не подала ни одной ложной тревоги</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>Модель пропустила все поломки, поэтому её полнота равна 0 %</text>
+      <feedback format="plain_text">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+</quiz>
