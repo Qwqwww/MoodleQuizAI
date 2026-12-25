@@ -1,0 +1,4 @@
+interface:
+  display_name: "Тесты для Moodle"
+  short_description: "Вопросы по лекциям и экспорт в Moodle XML"
+  default_prompt: "Используй $moodle-quiz и подготовь по папке «Лекции» 15 вопросов для импорта в Moodle."

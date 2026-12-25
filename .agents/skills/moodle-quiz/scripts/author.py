@@ -1,10 +1,8 @@
-"""Agent 1. Write a JSON draft from lecture text, independently of Moodle."""
+"""Context selection and the optional offline question templates."""
 from collections import Counter, defaultdict
 from itertools import zip_longest
 from random import Random
 import re
-
-import intelligence
 
 
 def interleave(groups):
@@ -139,10 +137,3 @@ def local(blocks, count, warnings, seed):
                 wrong=[x[0] for x in variants]
         questions.append(dict(kind=kind, stem=stem, right=right, wrong=wrong, source=b['id'], feedback=feedback))
     return questions
-
-
-def create(blocks, count, mode, warnings, seed):
-    if mode=='codex':
-        return intelligence.author(select_context(blocks, warnings),count)
-    return local(blocks, count, warnings, seed)
-

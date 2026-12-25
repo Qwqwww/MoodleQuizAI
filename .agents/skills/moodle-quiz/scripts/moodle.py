@@ -1,28 +1,21 @@
-"""Agent 2. Edit, check evidence and grading, then produce Moodle XML and a review page."""
+"""Validate a Moodle question bank, grade answers and serialize XML and HTML."""
 from collections import Counter
 from html import escape
 from random import Random
 import re
 import xml.etree.ElementTree as ET
 
-import intelligence
-
 LABEL = {'single':'Один ответ','multiple':'Два ответа','truefalse':'Верно или неверно','shortanswer':'Короткий ответ'}
 BOOL = {'true':'Верно','false':'Неверно'}
 
 
-def prepare(draft, blocks, mode):
-    if mode=='codex':
-        result=intelligence.editor(draft, blocks)
-        if [(q['kind'],q['source']) for q in result] != [(q['kind'],q['source']) for q in draft]:
-            raise ValueError('Редактор изменил типы или источники заданий. Черновик сохранён.')
-        return result
-    return [dict(q, title=q['feedback'].split(' — ')[0][:68]) for q in draft]
-
-
 def clean(questions):
+    if not isinstance(questions, list):
+        raise ValueError('Ожидается массив вопросов.')
     for q in questions:
-        if q['kind']=='shortanswer':
+        if (isinstance(q, dict) and q.get('kind')=='shortanswer'
+                and isinstance(q.get('right'), list)
+                and all(isinstance(v, str) for v in q['right'])):
             unique={}
             for v in q['right']:
                 unique.setdefault(v.strip().casefold(),v.strip())
@@ -30,7 +23,7 @@ def clean(questions):
     return questions
 
 
-def validate(questions, blocks):
+def validate(questions, blocks, *, draft=False):
     if not isinstance(questions,list) or not questions:
         raise ValueError('Банк пуст.')
     ids={b['id'] for b in blocks}
@@ -39,12 +32,15 @@ def validate(questions, blocks):
         def check(ok, message):
             if not ok:
                 raise ValueError(f'Вопрос {i}. {message}')
-        check(isinstance(q,dict) and set(('title','source','stem','kind','right','wrong','feedback'))<=q.keys(),'Не все поля заполнены.')
+        check(isinstance(q,dict) and {'source','stem','kind','right','wrong','feedback'}<=q.keys(),'Не все поля заполнены.')
         k,a,b=q['kind'],q['right'],q['wrong']
         check(type(q['source']) is int and q['source'] in ids,'Неизвестный источник.')
-        check(k in LABEL and isinstance(a,list) and isinstance(b,list),'Неизвестный формат.')
+        check(isinstance(k,str) and k in LABEL and isinstance(a,list) and isinstance(b,list),'Неизвестный формат.')
+        texts = [q['stem'], q['feedback']] + a + b
+        if not draft:
+            texts.append(q.get('title'))
         check(all(isinstance(v,str) and v.strip() and not re.search(r'[\x00-\x08\x0b\x0c\x0e-\x1f]',v)
-                  for v in [q['title'],q['stem'],q['feedback']]+a+b),'Пустая или некорректная строка.')
+                  for v in texts),'Пустая или некорректная строка.')
         norm=lambda x:' '.join(x.casefold().split()).rstrip('.?!')
         stem=norm(q['stem'])
         check(stem not in seen,'Повтор вопроса.')
@@ -81,11 +77,15 @@ def rich(node,key,value):
     field(ET.SubElement(node,key,format='plain_text'),'text',value)
 
 
+def check_category(category):
+    if not isinstance(category,str) or not category.strip() or len(category)>120 or re.search(r'[/\\\x00-\x1f]',category):
+        raise ValueError('Введите название категории до 120 знаков без косых черт.')
+
+
 def export(bank, directory):
     questions,blocks,category=bank['questions'],bank['blocks'],bank['category']
     validate(questions,blocks)
-    if not category.strip() or len(category)>120 or re.search(r'[/\\\x00-\x1f]',category):
-        raise ValueError('Введите название категории до 120 знаков без косых черт.')
+    check_category(category)
     by_id={b['id']:b for b in blocks}
     rng=Random(bank['seed'])
     quiz=ET.Element('quiz')

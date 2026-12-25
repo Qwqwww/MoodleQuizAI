@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+/Результаты/
+.quiz-context.json
+.quiz-edited.json
+~$*.docx
+~$*.pptx
